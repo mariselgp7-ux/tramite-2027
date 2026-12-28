@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Un trámite pendiente 💌</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 14px;background:repeating-linear-gradient(90deg,#f8dadc 0 22px,#ffe5e4 22px 44px);color:#521e32;font:16px/1.45 Georgia,serif;--red:#a52649}
+main{width:min(100%,520px);background:#fffaf0;box-shadow:0 12px 40px #67112a26,4px 5px #fff5eb;outline:1px solid #cc9292;outline-offset:-9px;padding:28px clamp(23px,6vw,44px);text-align:center}
+header,footer{font:bold 10px monospace;letter-spacing:1.4px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;color:var(--red)}
+svg{width:165px;margin:16px auto 0;display:block}
+h1{font:normal clamp(32px,8vw,44px)/1 Georgia;margin:10px 0 18px;letter-spacing:-1.3px}em{color:var(--red)}
+p{text-align:left;margin:12px 0}ul{text-align:left;list-style:none;padding:12px 0;margin:14px 0;border-block:1px dashed #cc9292;font-size:15px}li{padding:4px 0 4px 24px;position:relative}li:before{content:'♥';position:absolute;left:1px;color:var(--red)}
+h2{font-size:21px;line-height:1.2;margin:18px auto}
+button{border:0;cursor:pointer;font:bold 15px system-ui;color:white;background:var(--red);padding:13px 16px;border-radius:30px;transition:transform .22s;touch-action:manipulation}
+button:active{scale:.97}#purple{background:#714799}nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.light{background:none;color:#794654;font:italic 16px Georgia;text-decoration:underline}
+#msg{font:14px/1.4 system-ui;color:var(--red);margin-bottom:10px}footer{border-top:1px solid #e1bbba;padding-top:14px;justify-content:center}
+#done p{text-align:center;font-size:19px;line-height:1.5}#done em{font-size:26px}i{position:fixed;top:-30px;pointer-events:none}
+@media(max-width:430px){nav button{width:100%}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<main>
+<header><span>Oficina de asuntos<br>matrimoniales</span><span>Folio N° 2027<br>31 DIC 2026</span></header>
+<svg viewBox="0 0 200 85" aria-hidden="true" fill="#fffaf0" stroke="#922743" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-8 100 43)"><rect x="57" y="14" width="86" height="57" rx="4" fill="#ffd4d5"/><path d="M59 69l41-33 41 33M59 16l41 33 41-33"/><path fill="#bc2d4f" d="M100 56C71 38 95 29 100 40C106 29 129 38 100 56Z"/></g>
+<path d="M29 30l12 5m-18 9h14m-6 15 11-7m119-23 10-8m-7 18 14-2m-16 11 12 5"/>
+</svg>
+<section id="ask">
+<h1>Solicitud de renovación<br><em>de contrato matrimonial</em></h1>
+<p><b>Estimada Pame,</b></p>
+<p>Tras evaluar tu desempeño como esposa durante el 2026, el comité decidió por unanimidad ofrecerte otros 365 días conmigo. Dos votos se compraron con premios.</p>
+<ul><li>Cafecitos juntas y besos sin tope anual.</li><li>Estrenar nuestro depa y discutir cariñosamente dónde van mis 200 libros.</li><li>Derecho a interrumpir cualquier partida para pedir regaloneo.</li><li>Cero partidas de Catán. Lo dejo por escrito.</li></ul>
+<h2>¿Aceptas seguir siendo mi esposa<br>durante el 2027?</h2>
+<nav><button id="yes">Sí, mi amor ♥</button><button id="purple">Sí, pero en morado</button></nav>
+<button class="light" id="no">No</button><div role="status" id="msg"></div>
+</section>
+<section id="done" hidden>
+<h1>¡Contrato <em>renovado!</em></h1>
+<p id="reply"></p>
+<p>Amor, me emociona pensar en todo lo que se nos viene. Pero si me preguntas qué quiero para el 2027, también quiero eso de siempre.</p>
+<p>Salir con los perritos, pasar por la feria, volver a la casa y contarte algo que me pasó aunque ya te lo haya mandado por WhatsApp.</p>
+<p>Me encanta que mi vida de todos los días sea contigo.</p>
+<p><em>Te amo, Pame.<br>Tu Mari ♥</em></p>
+<button id="save">Guardar certificado ↓</button><br><button class="light" onclick="location.reload()">Volver a leer</button></section>
+<footer>Testigos oficiales &nbsp; 🐾 Nino y Filippo</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let n=0,color='#a52649';
+el('no').onclick=()=>{
+if(n===3)return accept(false);
+el('msg').textContent=['¿Segura? Ya compramos la aspiradora juntas.','Nino y Filippo solicitan que reconsideres. Se ofrecen a declarar con la guatita hacia arriba.','El comité propone una última modificación al contrato. Se incluye desayuno en la cama.'][n];
+el('no').style.transform='translateX('+[82,-82,0][n++]+'px)';
+if(n===3)el('no').textContent='Bueno, sí ♥';
+};
+el('yes').onclick=()=>accept(false);el('purple').onclick=()=>accept(true);
+function accept(purple){
+if(purple){color='#714799';document.body.style.setProperty('--red',color);document.body.style.background='#e6d6f8'}
+el('ask').hidden=true;el('done').hidden=false;
+el('reply').textContent=purple?'Hasta el certificado te lo hice morado, mi amor.':'Favor sellar este acuerdo con un beso.';
+window.scrollTo(0,0);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+for(let j=0;j<62;j++){let h=document.createElement('i');h.textContent=j%3?'♥':'✦';h.style.left=Math.random()*96+'%';h.style.color=[color,'#e38598','#b58338'][j%3];document.body.append(h);h.animate([{transform:'translateY(0)'},{transform:'translateY(115vh) rotate(380deg)'}],{duration:2100+Math.random()*1800,delay:Math.random()*600}).onfinish=()=>h.remove()}
+}
+el('save').onclick=()=>{
+let c=document.createElement('canvas');c.width=1080;c.height=1350;let g=c.getContext('2d');g.fillStyle='#fffaf0';g.fillRect(0,0,1080,1350);g.strokeStyle=g.fillStyle=color;g.lineWidth=3;for(let m of [42,55])g.strokeRect(m,m,1080-2*m,1350-2*m);g.textAlign='center';
+function line(t,y,s){g.font=s+'px Georgia,serif';g.fillText(t,540,y,900)}
+line('OFICINA DE ASUNTOS MATRIMONIALES',180,32);line('♥',340,120);line('Contrato renovado',490,95);line('Mari y Pame',660,106);line('Por otros 365 días de regaloneo',790,50);line('del 1 de enero al 31 de diciembre de 2027',870,42);line('✦',990,55);line('Nino y Filippo',1100,64);line('TESTIGOS OFICIALES',1170,30);
+let a=document.createElement('a');a.href=c.toDataURL();a.download='Nuestro-2027.png';a.click()
+}
+</script></html>
